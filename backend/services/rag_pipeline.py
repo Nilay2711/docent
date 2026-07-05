@@ -10,7 +10,8 @@ from services.usage_service import (
 )
 
 from services.reranker import (
-    rerank_chunks
+    rerank_chunks,
+    SOURCE_SCORE_THRESHOLD
 )
 
 from services.bot_service import (
@@ -107,8 +108,6 @@ def build_rag_pipeline(
 
     # Only surface sources for chunks that are actually relevant.
     # Greetings / off-topic questions score low, so they show no sources.
-    SOURCE_SCORE_THRESHOLD = 0.0
-
     source_matches = [
         match
         for match, score in ranked
