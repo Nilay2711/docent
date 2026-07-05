@@ -5,6 +5,7 @@ import api from "../services/api";
 import Spinner from "../components/Spinner";
 
 const API_BASE = api.defaults.baseURL || "";
+const APP_URL = import.meta.env.VITE_APP_URL || window.location.origin;
 
 function getVisitorId() {
   let id = localStorage.getItem("docent_visitor_id");
@@ -344,7 +345,7 @@ function EmbedChat({ fullpage = false }) {
             </button>
           </form>
           <a
-            href="https://docent.app"
+            href={APP_URL}
             target="_blank"
             rel="noreferrer"
             className="block text-center text-[11px] text-outline mt-2 hover:text-on-surface-variant"
