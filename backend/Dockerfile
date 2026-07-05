@@ -15,6 +15,8 @@ COPY . .
 RUN chmod +x start.sh
 
 ENV PYTHONUNBUFFERED=1
+# Limit glibc arenas to reduce RSS on small instances.
+ENV MALLOC_ARENA_MAX=2
 
 EXPOSE 10000
 
