@@ -5,7 +5,7 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter          # free tier OOMs easily; starter (512MB) recommended
+    plan: free             # 512MB, spins down when idle (cold starts). No torch → fits.
     healthCheckPath: /
     autoDeploy: true
     envVars:
