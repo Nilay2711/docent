@@ -1,0 +1,425 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --font-geist: 'Inter', sans-serif;
+            --font-jetbrains: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            font-family: var(--font-geist);
+            background-color: #051424;
+            color: #d4e4fa;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom scrollbar for data-heavy sections */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1c2d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #273647;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #464555;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-secondary": "#283044",
+                "surface-container-low": "#0d1c2d",
+                "surface-dim": "#051424",
+                "tertiary-fixed": "#ffdbcc",
+                "on-tertiary-fixed-variant": "#7b2f00",
+                "on-secondary-fixed": "#131b2e",
+                "on-primary": "#1d00a5",
+                "inverse-on-surface": "#233143",
+                "on-primary-fixed-variant": "#3323cc",
+                "on-secondary-fixed-variant": "#3f465c",
+                "on-tertiary-fixed": "#351000",
+                "secondary-fixed": "#dae2fd",
+                "secondary-container": "#3f465c",
+                "surface-variant": "#273647",
+                "primary-container": "#4f46e5",
+                "on-error": "#690005",
+                "on-tertiary": "#571f00",
+                "surface": "#051424",
+                "secondary-fixed-dim": "#bec6e0",
+                "surface-bright": "#2c3a4c",
+                "on-primary-fixed": "#0f0069",
+                "on-error-container": "#ffdad6",
+                "primary-fixed": "#e2dfff",
+                "surface-container-lowest": "#010f1f",
+                "on-secondary-container": "#adb4ce",
+                "primary-fixed-dim": "#c3c0ff",
+                "primary": "#c3c0ff",
+                "error": "#ffb4ab",
+                "outline-variant": "#464555",
+                "tertiary-container": "#a44100",
+                "on-surface": "#d4e4fa",
+                "on-surface-variant": "#c7c4d8",
+                "background": "#051424",
+                "on-tertiary-container": "#ffd2be",
+                "secondary": "#bec6e0",
+                "surface-container-highest": "#273647",
+                "error-container": "#93000a",
+                "on-primary-container": "#dad7ff",
+                "tertiary-fixed-dim": "#ffb695",
+                "outline": "#918fa1",
+                "on-background": "#d4e4fa",
+                "inverse-primary": "#4d44e3",
+                "surface-container-high": "#1c2b3c",
+                "tertiary": "#ffb695",
+                "surface-tint": "#c3c0ff",
+                "inverse-surface": "#d4e4fa",
+                "surface-container": "#122131"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "container-max": "1280px",
+                "gutter": "24px",
+                "lg": "1.5rem",
+                "md": "1rem",
+                "base": "4px",
+                "xs": "0.25rem",
+                "xl": "2rem",
+                "sm": "0.5rem"
+              },
+              "fontFamily": {
+                "display": ["Inter", "sans-serif"],
+                "body-sm": ["Inter", "sans-serif"],
+                "headline-md": ["Inter", "sans-serif"],
+                "body-lg": ["Inter", "sans-serif"],
+                "headline-lg-mobile": ["Inter", "sans-serif"],
+                "headline-lg": ["Inter", "sans-serif"],
+                "code": ["JetBrains Mono", "monospace"],
+                "label-md": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                "code": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="flex bg-background text-on-background min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="flex flex-col h-screen sticky top-0 py-lg px-md h-full w-64 flex-shrink-0 border-r border-surface-variant bg-surface" id="sidebar">
+<div class="flex items-center gap-sm mb-xl px-sm">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'opsz' 20;">robot_2</span>
+</div>
+<div>
+<h1 class="font-display text-headline-md font-semibold text-on-surface">GenAI Platform</h1>
+<p class="font-display text-label-md text-on-surface-variant">Enterprise KB</p>
+</div>
+</div>
+<nav class="flex-grow space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-display text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="robot_2">robot_2</span>
+<span class="font-display text-body-lg">Bots</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold border-r-2 border-primary bg-surface-container-high transition-colors duration-200 group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-display text-body-lg">Jobs</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 group active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-display text-body-lg">Analytics</span>
+</a>
+</nav>
+<button class="mt-md mb-xl w-full py-sm px-md bg-primary text-on-primary font-display font-semibold rounded-lg hover:opacity-90 transition-opacity active:scale-[0.98]">
+            Create Bot
+        </button>
+<div class="mt-auto pt-lg border-t border-surface-variant space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-display text-body-lg">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-display text-body-lg">Support</span>
+</a>
+<div class="flex items-center gap-sm px-md py-md mt-sm">
+<img alt="User Workspace Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyKPf27qkw5UL-1LOrLe9Q4ZRBmNi0n8sTVQejfBCzJvWf1figz_PL_6j4n_EdTpnOVHtQo2vVNFnMDyMdQrBICTClGhkScMtp1Xs0K1nVhQYSx8u08AnrxGFmSvhSh2weqESjku9M3ByEJ2jslo4Smk0Z9I2KBXQNB3GkvwU6OXnrVcSHaoDTNYcGpbt6c7bkEEXaAOB9UHknZ-BoxF7U2W09x5oDuwEx03DU-rphlP9E5tAzv0pU6KgOsQZ8dlKlFKCc5ESkp24">
+<div class="overflow-hidden">
+<p class="text-body-sm font-semibold truncate">Admin Workspace</p>
+<p class="text-label-md text-on-surface-variant truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col min-w-0">
+<!-- TopNavBar Anchor -->
+<header class="flex justify-between items-center w-full h-16 px-gutter sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-surface-variant">
+<div class="flex items-center gap-md">
+<h2 class="font-display text-headline-md font-bold text-on-surface">Knowledge Base</h2>
+<div class="relative group hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="bg-surface-container border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all w-64" placeholder="Search jobs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-[1px] bg-surface-variant mx-1"></div>
+<img alt="User Profile" class="w-8 h-8 rounded-full bg-secondary-container border border-outline-variant cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgt1nQLea4suMHIsRgyPRPhFyzmnU2ezZ-xyOKZIIrLERc5eX505v9vR7HukDg_oe8LKWooGJqJK7eGsOMQiXpkLHJH5udtfA4RtPSng4sBJgIL10gUJQCQMwbD1PkFWJHhU4QEd54mKX9d6CkUmlRcefzCNzGsuYWvOnHfbBni3NBpjCqr2xNoA-d5NEc4zXX4eRSgMccVTtgmRlhuK9V0TDjoWEBXS8nar8U5pKhu5cFioL6uS_zLD-ASpab7uK89ai9htVsLLA">
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-gutter flex flex-col gap-lg max-w-7xl mx-auto w-full">
+<!-- Content Header -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display text-headline-lg text-on-surface">System Jobs</h1>
+<p class="font-body-sm text-on-surface-variant mt-1">Manage and monitor your background knowledge processing tasks.</p>
+</div>
+<button class="flex items-center gap-sm px-md py-sm bg-surface-container border border-outline-variant rounded-lg font-label-md text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" id="refreshBtn">
+<span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+                    Refresh
+                </button>
+</div>
+<!-- Dashboard Stats Summary (Mini Bento) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="bg-surface-container-low border border-surface-variant p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Total Jobs</p>
+<p class="font-display text-headline-lg mt-1">1,284</p>
+</div>
+<div class="bg-surface-container-low border border-surface-variant p-md rounded-xl">
+<p class="font-label-md text-primary uppercase tracking-wider">Processing</p>
+<div class="flex items-center gap-sm mt-1">
+<p class="font-display text-headline-lg">12</p>
+<span class="material-symbols-outlined text-primary animate-spin" style="font-size: 20px;">autorenew</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-surface-variant p-md rounded-xl">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Success Rate</p>
+<p class="font-display text-headline-lg mt-1">99.2%</p>
+</div>
+<div class="bg-surface-container-low border border-surface-variant p-md rounded-xl">
+<p class="font-label-md text-error uppercase tracking-wider">Failed (24h)</p>
+<p class="font-display text-headline-lg mt-1 text-error">3</p>
+</div>
+</div>
+<!-- Jobs Table Container -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant bg-surface-container-low">
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold">Job ID</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold">File Name</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold">Created At</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold">Completed At</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/50">
+<!-- Row 1: Completed -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-code text-primary-fixed-dim">job_4x9a2</td>
+<td class="px-lg py-md font-body-sm">enterprise_policy_2024.pdf</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-2 py-0.5 rounded text-label-md font-medium bg-green-500/10 text-green-400">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                                        Completed
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 14:22:01</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 14:22:45</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2: Processing -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md font-code text-primary-fixed-dim">job_8v2p1</td>
+<td class="px-lg py-md font-body-sm">technical_specs_v3.docx</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-2 py-0.5 rounded text-label-md font-medium bg-primary/10 text-primary">
+<span class="material-symbols-outlined animate-spin" style="font-size: 14px;">sync</span>
+                                        Processing
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 15:45:12</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">—</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3: Pending -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md font-code text-primary-fixed-dim">job_1z7q5</td>
+<td class="px-lg py-md font-body-sm">market_analysis_q4.xlsx</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-2 py-0.5 rounded text-label-md font-medium bg-secondary-container/30 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 14px;">schedule</span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 15:50:00</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">—</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4: Failed -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md font-code text-primary-fixed-dim">job_9k3m8</td>
+<td class="px-lg py-md font-body-sm">corrupted_dump.log</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-2 py-0.5 rounded text-label-md font-medium bg-error/10 text-error">
+<span class="material-symbols-outlined" style="font-size: 14px;">error</span>
+                                        Failed
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 12:10:33</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 12:10:35</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 5: Completed -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md font-code text-primary-fixed-dim">job_2h8x3</td>
+<td class="px-lg py-md font-body-sm">internal_wiki_export.zip</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-2 py-0.5 rounded text-label-md font-medium bg-green-500/10 text-green-400">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                                        Completed
+                                    </span>
+</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 10:05:12</td>
+<td class="px-lg py-md font-body-sm text-on-surface-variant">Oct 24, 10:15:44</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-lg py-md flex items-center justify-between border-t border-surface-variant bg-surface-container-low">
+<p class="font-body-sm text-on-surface-variant">Showing 1 to 5 of 1,284 entries</p>
+<div class="flex items-center gap-xs">
+<button class="p-2 rounded border border-outline-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" style="font-size: 20px;">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded bg-primary text-on-primary font-label-md font-bold">1</button>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface font-label-md transition-colors">2</button>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface font-label-md transition-colors">3</button>
+<span class="text-on-surface-variant px-1">...</span>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface font-label-md transition-colors">257</button>
+<button class="p-2 rounded border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Status Visual Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="relative h-64 rounded-xl border border-surface-variant overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-tech digital visualization of a neural network being scanned. The aesthetic is dark and sophisticated with glowing indigo lines and data points representing healthy system nodes. Minimalist UI elements float over the background, conveying a sense of deep technical monitoring and enterprise security in a high-contrast dark mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxyq1C-KU0Dr6BzxUs4fGadhgVthgWw4iLmkJSloj7PbDr2vAetq29j-opyeOhBnUTIAUsH6c5Ok-wOyUIgp5pXBMnXbBPdJURAMVHVw_Sh76RKro-Yi4OrD7vdsGNsEIa56WM2c2FcWz3MTcLpt4zn-YkqTlLNnGu6E86WgWLG0I53Rk77FryVVmxeID7GH2XMagyFc5vqPpkQkLL-z9dMuzl9VoelBS-cE2lyQGt2UY9_v34ZUDACRYZxatpGR54_SQOWIkjitQ">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent opacity-80"></div>
+<div class="absolute bottom-lg left-lg">
+<h3 class="font-display text-headline-md font-bold text-on-surface">Compute Cluster Alpha</h3>
+<p class="font-body-sm text-on-surface-variant">US-EAST-1 | 98% Resource Utilization</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-surface-variant rounded-xl p-lg flex flex-col justify-between">
+<div>
+<h3 class="font-display text-headline-md font-bold mb-md">Active Process Log</h3>
+<div class="space-y-sm">
+<div class="flex gap-md">
+<span class="font-code text-label-md text-primary shrink-0">[15:52:01]</span>
+<p class="font-body-sm text-on-surface-variant">Worker-03 started parsing technical_specs_v3.docx</p>
+</div>
+<div class="flex gap-md">
+<span class="font-code text-label-md text-primary shrink-0">[15:51:45]</span>
+<p class="font-body-sm text-on-surface-variant">Cache invalidation successful for 'kb_index_global'</p>
+</div>
+<div class="flex gap-md">
+<span class="font-code text-label-md text-error shrink-0">[15:50:22]</span>
+<p class="font-body-sm text-on-surface-variant">Retrying job job_1z7q5 - Encountered API rate limit (429)</p>
+</div>
+</div>
+</div>
+<a class="mt-md text-primary font-label-md font-bold hover:underline inline-flex items-center gap-xs" href="#">
+                        View Full Logs <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for refresh button
+        const refreshBtn = document.getElementById('refreshBtn');
+        refreshBtn.addEventListener('click', () => {
+            const icon = refreshBtn.querySelector('.material-symbols-outlined');
+            icon.style.transition = 'transform 0.5s ease';
+            icon.style.transform = 'rotate(360deg)';
+            
+            // Simulating a refresh
+            refreshBtn.classList.add('opacity-50');
+            setTimeout(() => {
+                icon.style.transform = 'rotate(0deg)';
+                refreshBtn.classList.remove('opacity-50');
+            }, 500);
+        });
+
+        // Hover effects for table rows
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = 'inset 4px 0 0 0 #c3c0ff';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,6 @@
+venv311/Scripts/activate
+ 
+docker start redis-server
+celery -A celery_worker.celery worker --pool=solo --loglevel=info 
+
+uvicorn app:app  --reload
