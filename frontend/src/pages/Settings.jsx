@@ -102,13 +102,16 @@ function Settings() {
     }
   };
 
-  const goPortal = async () => {
+  const cancelPlan = async () => {
+    if (!window.confirm("Cancel Pro? You keep Pro until the current billing period ends.")) return;
     try {
       setBillingBusy(true);
-      const res = await api.post("/billing/portal", {}, await authHeader());
-      window.location.href = res.data.url;
+      await api.post("/billing/cancel", {}, await authHeader());
+      alert("Subscription cancelled. Pro stays active until the period ends.");
     } catch (error) {
       console.error(error);
+      alert(error.response?.data?.detail || "Cancel failed");
+    } finally {
       setBillingBusy(false);
     }
   };
@@ -249,11 +252,11 @@ function Settings() {
           {me?.plan === "pro" ? (
             <>
               <button
-                onClick={goPortal}
+                onClick={cancelPlan}
                 disabled={billingBusy}
-                className="h-11 px-5 rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary disabled:opacity-40 transition-colors"
+                className="h-11 px-5 rounded-lg border border-surface-variant text-on-surface hover:border-error hover:text-error disabled:opacity-40 transition-colors"
               >
-                {billingBusy ? "Opening..." : "Manage billing"}
+                {billingBusy ? "Working..." : "Cancel subscription"}
               </button>
               {quota && quota.bots_used >= quota.bot_limit && (
                 <span className="text-xs text-outline">

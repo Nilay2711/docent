@@ -18,49 +18,57 @@ def test_plan_of_defaults_to_free():
 
 # ---------- webhook drives the plan (server-authoritative) ----------
 
-def _fake_event(payload):
-    return staticmethod(lambda p, s, sec: payload)
+class _OkUtil:
+    def verify_webhook_signature(self, body, sig, secret):
+        return True
 
 
-def test_webhook_checkout_completed_sets_pro(anon_client, monkeypatch):
-    monkeypatch.setattr(
-        billing.stripe.Webhook, "construct_event",
-        _fake_event({
-            "type": "checkout.session.completed",
-            "data": {"object": {"client_reference_id": "u1", "customer": "cus_1"}},
-        }),
-    )
+class _OkClient:
+    utility = _OkUtil()
+
+
+def _sub_event(event, user_id="u1", sub_id="sub_1"):
+    return {
+        "event": event,
+        "payload": {"subscription": {"entity": {"id": sub_id, "notes": {"user_id": user_id}}}},
+    }
+
+
+def test_webhook_activated_sets_pro(anon_client, monkeypatch):
+    monkeypatch.setattr(billing, "_client", lambda: _OkClient())
     calls = {}
-    monkeypatch.setattr(billing, "set_stripe_customer", lambda uid, cid: calls.update(cust=(uid, cid)))
-    monkeypatch.setattr(billing, "set_plan", lambda uid, plan, status=None: calls.update(plan=(uid, plan, status)))
+    monkeypatch.setattr(billing, "set_billing", lambda uid, **kw: calls.update(billing=uid))
+    monkeypatch.setattr(billing, "set_plan", lambda uid, plan, status=None: calls.update(plan=(uid, plan)))
 
-    r = anon_client.post("/billing/webhook", content=b"{}", headers={"stripe-signature": "x"})
+    r = anon_client.post("/billing/webhook", json=_sub_event("subscription.activated"),
+                         headers={"X-Razorpay-Signature": "x"})
     assert r.status_code == 200
-    assert calls["plan"] == ("u1", "pro", "active")
+    assert calls["plan"] == ("u1", "pro")
 
 
-def test_webhook_subscription_deleted_sets_free(anon_client, monkeypatch):
-    monkeypatch.setattr(
-        billing.stripe.Webhook, "construct_event",
-        _fake_event({
-            "type": "customer.subscription.deleted",
-            "data": {"object": {"customer": "cus_1"}},
-        }),
-    )
-    monkeypatch.setattr(billing, "get_user_by_stripe_customer", lambda cid: {"user_id": "u1"})
+def test_webhook_cancelled_sets_free(anon_client, monkeypatch):
+    monkeypatch.setattr(billing, "_client", lambda: _OkClient())
     calls = {}
-    monkeypatch.setattr(billing, "set_plan", lambda uid, plan, status=None: calls.update(plan=(uid, plan, status)))
+    monkeypatch.setattr(billing, "set_billing", lambda uid, **kw: None)
+    monkeypatch.setattr(billing, "set_plan", lambda uid, plan, status=None: calls.update(plan=(uid, plan)))
 
-    r = anon_client.post("/billing/webhook", content=b"{}", headers={"stripe-signature": "x"})
+    r = anon_client.post("/billing/webhook", json=_sub_event("subscription.cancelled"),
+                         headers={"X-Razorpay-Signature": "x"})
     assert r.status_code == 200
-    assert calls["plan"] == ("u1", "free", "canceled")
+    assert calls["plan"] == ("u1", "free")
 
 
 def test_webhook_bad_signature_400(anon_client, monkeypatch):
-    def boom(p, s, sec):
-        raise ValueError("bad sig")
-    monkeypatch.setattr(billing.stripe.Webhook, "construct_event", staticmethod(boom))
-    r = anon_client.post("/billing/webhook", content=b"{}", headers={"stripe-signature": "x"})
+    class _FailUtil:
+        def verify_webhook_signature(self, *a):
+            raise ValueError("bad sig")
+
+    class _FailClient:
+        utility = _FailUtil()
+
+    monkeypatch.setattr(billing, "_client", lambda: _FailClient())
+    r = anon_client.post("/billing/webhook", json={"event": "subscription.activated"},
+                         headers={"X-Razorpay-Signature": "x"})
     assert r.status_code == 400
 
 

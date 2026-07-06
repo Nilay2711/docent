@@ -38,12 +38,13 @@ class Settings:
         "CLERK_JWKS_URL"
     )
 
-    # Stripe (billing)
-    STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
-    STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
-    STRIPE_PRICE_PRO = os.getenv("STRIPE_PRICE_PRO")
+    # Razorpay (billing)
+    RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID")
+    RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET")
+    RAZORPAY_PLAN_PRO = os.getenv("RAZORPAY_PLAN_PRO")
+    RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET")
 
-    # Frontend base URL — Stripe redirects back here
+    # Frontend base URL — checkout redirects back here
     APP_URL = os.getenv("APP_URL", "http://localhost:5173")
 
 settings = Settings()

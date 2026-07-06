@@ -21,7 +21,9 @@ def get_or_create_user(user_id, email=None):
                 "bot_limit": DEFAULT_BOT_LIMIT,
                 "organization": "",
                 "default_model": "gpt-4o-mini",
-                "stripe_customer_id": None,
+                "ls_customer_id": None,
+                "ls_subscription_id": None,
+                "portal_url": None,
                 "subscription_status": None,
                 "created_at": datetime.utcnow(),
             }
@@ -45,11 +47,16 @@ def update_user(user_id, updates):
     return get_user(user_id)
 
 
-def set_stripe_customer(user_id, customer_id):
-    users_collection.update_one(
-        {"user_id": user_id},
-        {"$set": {"stripe_customer_id": customer_id}}
-    )
+def set_billing(user_id, customer_id=None, subscription_id=None, portal_url=None):
+    updates = {}
+    if customer_id is not None:
+        updates["ls_customer_id"] = customer_id
+    if subscription_id is not None:
+        updates["ls_subscription_id"] = subscription_id
+    if portal_url is not None:
+        updates["portal_url"] = portal_url
+    if updates:
+        users_collection.update_one({"user_id": user_id}, {"$set": updates})
     return
 
 
@@ -65,7 +72,3 @@ def set_plan(user_id, plan, status=None):
         }}
     )
     return get_user(user_id)
-
-
-def get_user_by_stripe_customer(customer_id):
-    return users_collection.find_one({"stripe_customer_id": customer_id}, {"_id": 0})
