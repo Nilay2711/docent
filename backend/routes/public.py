@@ -6,6 +6,8 @@ from urllib.parse import urlparse
 import json
 
 from services.bot_service import get_bot_by_public_key
+from services.user_service import get_user
+from services.plan_service import plan_of
 from services.rag_pipeline import stream_chatbot_response
 from services.chat_services import (
     create_chat_sessions,
@@ -62,6 +64,7 @@ def domain_allowed(bot, parent_url):
 @router.get("/public/bot/{public_key}")
 def public_bot(public_key: str):
     bot = _public_bot_or_error(public_key)
+    owner = get_user(bot["user_id"]) or {}
     return {
         "success": True,
         "bot": {
@@ -69,6 +72,7 @@ def public_bot(public_key: str):
             "welcome_message": bot.get("welcome_message", "Hi! Ask me anything."),
             "accent_color": bot.get("accent_color", "#4f46e5"),
             "suggestions": bot.get("suggestions", []),
+            "branding": plan_of(owner)["branding"],
         },
     }
 
@@ -112,8 +116,12 @@ def public_chat_stream(request: Request, chat_request: PublicChatRequest):
     bot_id = bot["bot_id"]
     owner_id = bot["user_id"]
 
-    limit = bot.get("daily_message_limit", 0)
-    if limit and public_usage.get_today_count(bot_id) >= limit:
+    # Effective daily cap = the owner's plan max, further tightened by their own setting.
+    plan_max = plan_of(get_user(owner_id) or {})["max_daily_messages"]
+    owner_set = bot.get("daily_message_limit", 0) or 0
+    effective_limit = plan_max if owner_set <= 0 else min(owner_set, plan_max)
+
+    if effective_limit and public_usage.get_today_count(bot_id) >= effective_limit:
         return JSONResponse(
             {"detail": "This assistant has reached its daily message limit. Please try again tomorrow."},
             status_code=429,

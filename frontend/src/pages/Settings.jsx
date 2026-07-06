@@ -54,6 +54,9 @@ function Settings() {
   const [model, setModel] = useState("gpt-4o-mini");
   const [savingModel, setSavingModel] = useState(false);
 
+  const [billingBusy, setBillingBusy] = useState(false);
+  const [justUpgraded, setJustUpgraded] = useState(false);
+
   const authHeader = async () => ({
     headers: { Authorization: `Bearer ${await getToken()}` },
   });
@@ -80,8 +83,35 @@ function Settings() {
       }
     };
     load();
+    // Returning from Stripe checkout.
+    if (new URLSearchParams(window.location.search).get("upgraded") === "1") {
+      setJustUpgraded(true);
+      window.history.replaceState({}, "", "/settings");
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const goCheckout = async () => {
+    try {
+      setBillingBusy(true);
+      const res = await api.post("/billing/checkout", {}, await authHeader());
+      window.location.href = res.data.url;
+    } catch (error) {
+      console.error(error);
+      setBillingBusy(false);
+    }
+  };
+
+  const goPortal = async () => {
+    try {
+      setBillingBusy(true);
+      const res = await api.post("/billing/portal", {}, await authHeader());
+      window.location.href = res.data.url;
+    } catch (error) {
+      console.error(error);
+      setBillingBusy(false);
+    }
+  };
 
   const saveOrg = async () => {
     try {
@@ -189,6 +219,12 @@ function Settings() {
 
       {/* Plan & Usage */}
       <Section title="Plan & Usage" desc="Your current plan and workspace usage.">
+        {justUpgraded && (
+          <div className="mb-4 flex items-center gap-2 rounded-lg bg-green-500/10 border border-green-500/20 px-4 py-3 text-sm text-green-400">
+            <span className="material-symbols-outlined text-base">check_circle</span>
+            Upgrade received — your Pro plan activates within a few seconds. Refresh if it hasn't updated.
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="rounded-lg bg-surface-container border border-surface-variant p-4">
             <p className="text-sm text-on-surface-variant">Plan</p>
@@ -209,9 +245,38 @@ function Settings() {
             </p>
           </div>
         </div>
-        <p className="text-xs text-outline mt-3">
-          Paid plans with higher limits coming soon.
-        </p>
+        <div className="mt-4 flex items-center gap-3 flex-wrap">
+          {me?.plan === "pro" ? (
+            <>
+              <button
+                onClick={goPortal}
+                disabled={billingBusy}
+                className="h-11 px-5 rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary disabled:opacity-40 transition-colors"
+              >
+                {billingBusy ? "Opening..." : "Manage billing"}
+              </button>
+              {quota && quota.bots_used >= quota.bot_limit && (
+                <span className="text-xs text-outline">
+                  Need more than {quota.bot_limit} bots? Higher plans coming soon.
+                </span>
+              )}
+            </>
+          ) : (
+            <>
+              <button
+                onClick={goCheckout}
+                disabled={billingBusy}
+                className="h-11 px-5 rounded-lg bg-primary text-on-primary font-medium hover:opacity-90 disabled:opacity-40 transition-opacity flex items-center gap-2"
+              >
+                <span className="material-symbols-outlined text-lg">bolt</span>
+                {billingBusy ? "Redirecting..." : "Upgrade to Pro"}
+              </button>
+              <span className="text-xs text-on-surface-variant">
+                Pro: 10 bots, higher message limits, no Docent branding on shared bots.
+              </span>
+            </>
+          )}
+        </div>
       </Section>
 
       {/* Profile & Security */}

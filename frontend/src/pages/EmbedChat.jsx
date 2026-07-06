@@ -344,14 +344,16 @@ function EmbedChat({ fullpage = false }) {
               <span className="material-symbols-outlined text-lg">send</span>
             </button>
           </form>
-          <a
-            href={APP_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="block text-center text-[11px] text-outline mt-2 hover:text-on-surface-variant"
-          >
-            Powered by Docent
-          </a>
+          {config?.branding !== false && (
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="block text-center text-[11px] text-outline mt-2 hover:text-on-surface-variant"
+            >
+              Powered by Docent
+            </a>
+          )}
         </div>
       </div>
     </div>

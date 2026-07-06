@@ -9,6 +9,7 @@ from routes.config import router as config_router
 from routes.dashboard import router as dashboard_router
 from routes.analytics import router as analytics_router
 from routes.support import router as support_router
+from routes.billing import router as billing_router
 from routes.public import router as public_router
 from middlewares.rate_limit import limiter
 from slowapi.errors import RateLimitExceeded
@@ -52,6 +53,7 @@ app.include_router(config_router)
 app.include_router(dashboard_router)
 app.include_router(analytics_router)
 app.include_router(support_router)
+app.include_router(billing_router)
 app.include_router(public_router)
 
 app.state.limiter = limiter

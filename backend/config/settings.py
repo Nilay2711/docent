@@ -38,4 +38,12 @@ class Settings:
         "CLERK_JWKS_URL"
     )
 
+    # Stripe (billing)
+    STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
+    STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
+    STRIPE_PRICE_PRO = os.getenv("STRIPE_PRICE_PRO")
+
+    # Frontend base URL — Stripe redirects back here
+    APP_URL = os.getenv("APP_URL", "http://localhost:5173")
+
 settings = Settings()
